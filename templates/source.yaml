@@ -1,0 +1,16 @@
+name: my-font
+version: 1.0.0
+source:
+  repo: owner/font-repo
+  tag: "v{version}"
+  asset: font-{version}.tar.gz
+fonts:
+  - { size: Regular, file: Font-Regular.otf }
+  # BDF sources are converted to outlines automatically:
+  # - { size: Bitmap, file: Font-Bitmap.bdf }
+# Optional extra icons, pinned to a repository release:
+icon_source:
+  repo: vorillaz/devicons
+  tag: devicons-v2.4.0
+icons:
+  - { codepoint: 0xE90E, name: claude, path: claude-icon.svg }

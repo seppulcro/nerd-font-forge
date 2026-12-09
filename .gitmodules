@@ -1,0 +1,3 @@
+[submodule "upstream/nerd-fonts"]
+	path = upstream/nerd-fonts
+	url = https://github.com/ryanoasis/nerd-fonts.git

@@ -1,0 +1,56 @@
+name: Build font bundle
+
+on:
+  pull_request:
+    paths: ['sources/**', 'scripts/**', 'requirements.txt', 'upstream/**']
+  push:
+    branches: [main]
+    paths: ['sources/**', 'scripts/**', 'requirements.txt', 'upstream/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y fontforge python3-fontforge
+      - run: python -m venv .venv && .venv/bin/pip install -r requirements.txt
+      - name: Build every configured source
+        run: |
+          for config in sources/*.yaml; do
+            .venv/bin/python scripts/build.py "$(basename "$config" .yaml)"
+          done
+      - name: Read the bundle version
+        run: echo "VERSION=$(cat VERSION)" >> "$GITHUB_ENV"
+      - name: Bundle all source fonts and previews
+        run: |
+          cp -r dist nerd-font-forge-fonts
+          zip -qr nerd-font-forge-fonts-v${VERSION}.zip nerd-font-forge-fonts
+          rm -rf nerd-font-forge-fonts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nerd Fonts Forge v${{ env.VERSION }}
+          path: |
+            dist/**
+            nerd-font-forge-fonts-v${VERSION}.zip
+      - if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: Nerd Fonts Forge v${{ env.VERSION }}
+          body: |
+            Built from every YAML definition in `sources/`. Each source has its own font archive, metadata and dependency-versioned preview.
+            Browse the catalog: https://seppulcro.github.io/nerd-font-forge/
+          files: |
+            nerd-font-forge-fonts-v${VERSION}.zip
+            dist/**
+          generate_release_notes: true

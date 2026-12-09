@@ -1,0 +1,7 @@
+.build/
+.venv/
+dist/
+__pycache__/
+pages/
+docs/assets/
+_site/

@@ -1,0 +1,21 @@
+name: spleen
+version: 2.3.0
+source:
+  repo: fcambus/spleen
+  tag: "{version}"
+  asset: spleen-{version}.tar.gz
+fonts:
+  - { size: 5x8, file: spleen-5x8.bdf }
+  - { size: 6x12, file: spleen-6x12.otf }
+  - { size: 8x16, file: spleen-8x16.otf }
+  - { size: 12x24, file: spleen-12x24.otf }
+  - { size: 16x32, file: spleen-16x32.otf }
+  - { size: 32x64, file: spleen-32x64.otf }
+# Extra monochrome icons are independent of the Nerd Fonts glyph sets. Pin the repository and release tag here.
+icon_source:
+  repo: vorillaz/devicons
+  tag: devicons-v2.4.0
+icons:
+  - { codepoint: 0xE90E, name: claude, path: claude-icon.svg }
+  - { codepoint: 0xE90F, name: claudecode, path: claude-code.svg }
+  - { codepoint: 0xE91D, name: kimi, path: moonshot-icon.svg }
